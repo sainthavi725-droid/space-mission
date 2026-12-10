@@ -1,0 +1,21 @@
+# Final Verification Checklist
+
+- [x] Project structure and all required directories exist.
+- [x] Raw dataset contains 500 records across 15 columns.
+- [x] `backend/main.py` runs end to end without runtime errors.
+- [x] Clean CSV contains 500 records and 22 columns.
+- [x] Clean JSON contains 500 records and 22 columns.
+- [x] Target mismatches are retained and flagged.
+- [x] All six engineered features are present.
+- [x] Dashboard HTML, CSS, and JavaScript files exist.
+- [x] Dashboard JavaScript passes `node --check`.
+- [x] Dashboard HTML, CSS, JavaScript, and JSON return HTTP 200.
+- [x] Live browser load displays "500 of 500 missions shown".
+- [x] A Mission Type filter reduces the visible KPI and status to 121 of 500.
+- [x] Reset Filters restores "500 of 500 missions shown".
+- [x] Live browser validation reports no console or page errors.
+- [x] All five dashboard KPI areas and five chart canvases are implemented.
+- [x] Filters, search, sortable table, and reset control are implemented.
+- [x] 10 reporting PNG charts were generated.
+- [x] 10-insight Markdown report was generated.
+- [x] Function documentation, data connectivity, and data-flow documentation exist.

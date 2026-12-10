@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Space Mission Analytics</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <p class="eyebrow">MISSION CONTROL</p>
+      <h1>Space Mission Analytics</h1>
+    </div>
+    <p id="status" class="status">Loading mission data...</p>
+  </header>
+
+  <main>
+    <section class="filters" aria-label="Mission filters">
+      <label>Mission Type<select id="missionType"><option value="">All</option></select></label>
+      <label>Target Type<select id="targetType"><option value="">All</option></select></label>
+      <label>Launch Vehicle<select id="launchVehicle"><option value="">All</option></select></label>
+      <label>Launch Year<select id="launchYear"><option value="">All</option></select></label>
+      <button id="resetFilters" type="button">Reset filters</button>
+    </section>
+
+    <section class="kpis" aria-label="Key performance indicators">
+      <article><span>Total Missions</span><strong id="kpiMissions">0</strong></article>
+      <article><span>Total Cost</span><strong id="kpiCost">$0B</strong></article>
+      <article><span>Average Success</span><strong id="kpiSuccess">0%</strong></article>
+      <article><span>Average Scientific Yield</span><strong id="kpiYield">0</strong></article>
+      <article><span>Total Crew</span><strong id="kpiCrew">0</strong></article>
+    </section>
+
+    <section class="charts">
+      <article><h2>Missions by Type</h2><canvas id="missionTypeChart"></canvas></article>
+      <article><h2>Cost vs. Scientific Yield</h2><canvas id="costYieldChart"></canvas></article>
+      <article><h2>Success by Launch Vehicle</h2><canvas id="vehicleSuccessChart"></canvas></article>
+      <article><h2>Monthly Launch Trend</h2><canvas id="monthlyChart"></canvas></article>
+      <article><h2>Fuel vs. Distance</h2><canvas id="fuelDistanceChart"></canvas></article>
+    </section>
+
+    <section class="table-section">
+      <div class="table-tools">
+        <h2>Mission Records</h2>
+        <input id="search" type="search" placeholder="Search missions..." aria-label="Search missions">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-sort="mission_id">Mission ID</th>
+              <th data-sort="launch_date">Launch Date</th>
+              <th data-sort="mission_type">Mission Type</th>
+              <th data-sort="target_name">Target</th>
+              <th data-sort="launch_vehicle">Vehicle</th>
+              <th data-sort="mission_cost_billion_usd">Cost (B USD)</th>
+              <th data-sort="mission_success_pct">Success %</th>
+            </tr>
+          </thead>
+          <tbody id="missionTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
